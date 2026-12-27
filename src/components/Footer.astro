@@ -1,21 +1,223 @@
 ---
-const getYear = () => new Date().getFullYear().toString();
+import { Icon } from "astro-icon/components";
+
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/#work" },
+  { label: "Blog", href: "/blogs" },
+  { label: "Resume", href: "/MyResume.pdf", external: true },
+  { label: "Projects", href: "/projects" },
+  { label: "RSS FEED", href: "/feed.xml", external: true },
+  { label: "llms.txt", href: "/llms.txt", external: true },
+  { label: "ai.txt", href: "/ai.txt", external: true },
+  { label: "robots.txt", href: "/robots.txt", external: true },
+  { label: "sitemap", href: "/sitemap-index.xml", external: true },
+];
 ---
 
-<footer
-  class="flex justify-center items-center bg-transparent py-4"
->
-  <p class="flex items-center text-center font-light text-sm text-secondary">
-    &copy; {getYear()} developed by
-    <a target="_blank" rel="noopener noreferrer" class="link ml-1" href="https://github.com/therohitpatwa">Rohit Patwa</a>
-  </p>
-  <img
-    class="rounded-full w-4 h-4 ml-2 shadow-md border border-black"
-    src="/in.png"
-    alt="Indian Flag"
-    width="16"
-    height="16"
-    loading="lazy"
-    decoding="async"
-  />
+<footer id="contact" class="w-full bg-transparent pt-6 pb-8">
+  <div class="mx-auto max-w-3xl w-[95vw] px-3 md:px-4">
+    <div class="border-t border-base-content/15 mb-8"></div>
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+      <!-- NAVIGATE -->
+      <div class="max-w-md">
+        <h3 class="text-xs font-semibold tracking-widest uppercase text-base-content/90 mb-4">
+          NAVIGATE
+        </h3>
+        <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 sm:gap-x-6 gap-y-2.5 text-sm">
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                class="text-base-content/60 hover:text-base-content transition-colors"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <!-- CONNECT -->
+      <div>
+        <h3 class="text-xs font-semibold tracking-widest uppercase text-base-content/90 mb-4">
+          CONNECT
+        </h3>
+        <div class="flex flex-wrap gap-2.5 md:grid md:grid-cols-5 md:w-fit">
+          <a
+            href="https://x.com/therohitpatwa"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X (Twitter)"
+            title="X (Twitter)"
+            class="footer-social-btn"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-4 h-4"
+              aria-hidden="true"
+            >
+              <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+              <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+            </svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/therohitpatwa/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            class="footer-social-btn"
+          >
+            <Icon name="carbon:logo-linkedin" class="w-4 h-4" />
+          </a>
+          <a
+            href="https://github.com/therohitpatwa"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            class="footer-social-btn"
+          >
+            <Icon name="carbon:logo-github" class="w-4 h-4" />
+          </a>
+          <a
+            href="https://www.pinterest.com/therohitpatwa"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Pinterest"
+            title="Pinterest"
+            class="footer-social-btn"
+          >
+            <Icon name="mdi:pinterest" class="w-4 h-4" />
+          </a>
+          <a
+            href="https://www.reddit.com/user/therohitpatwa"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Reddit"
+            title="Reddit"
+            class="footer-social-btn"
+          >
+            <Icon name="mdi:reddit" class="w-4 h-4" />
+          </a>
+          <a
+            href="https://open.spotify.com/user/31in2lyeugwrqfbubs24di3bu2zy"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Spotify"
+            title="Spotify"
+            class="footer-social-btn"
+          >
+            <Icon name="mdi:spotify" class="w-4 h-4" />
+          </a>
+          <a
+            href="https://orcid.org/0009-0005-9033-6708"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="ORCID"
+            title="ORCID"
+            class="footer-social-btn"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="w-4 h-4"
+              aria-hidden="true"
+            >
+              <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z" />
+            </svg>
+          </a>
+          <a
+            href="https://therohitpatwa.info/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Gravatar"
+            title="Gravatar Profile"
+            class="footer-social-btn"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="w-4 h-4"
+              aria-hidden="true"
+            >
+              <path d="M12 0c-1.09 0-1.97.88-1.97 1.97v7.35a1.97 1.97 0 1 0 3.94 0V4.31c3.43.86 5.97 3.96 5.97 7.66 0 4.38-3.56 7.94-7.94 7.94s-7.94-3.56-7.94-7.94c0-2.16.87-4.12 2.27-5.55a1.97 1.97 0 1 0-2.8-2.77A11.88 11.88 0 0 0 .12 11.97C.12 18.54 5.45 23.88 12 23.88s11.88-5.34 11.88-11.91C23.88 5.4 18.55 0 12 0z" />
+            </svg>
+          </a>
+          <a
+            href="mailto:therohitpatwa@gmail.com"
+            aria-label="Email"
+            title="Email"
+            class="footer-social-btn"
+          >
+            <Icon name="carbon:email" class="w-4 h-4" />
+          </a>
+          <a
+            href="tel:+919792430836"
+            aria-label="Call Me (+91 9792430836)"
+            title="Call Me"
+            class="footer-social-btn"
+          >
+            <Icon name="carbon:phone" class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-base-content/15 my-8"></div>
+
+    <div class="flex flex-col gap-1 text-xs md:text-sm text-base-content/60">
+      <p class="flex items-center justify-center md:justify-start text-center md:text-left gap-2">
+        <span>&copy; {year} Rohit Patwa. All rights reserved.</span>
+        <img
+          class="rounded-full w-4 h-4 shadow-sm border border-base-content/20"
+          src="/in.png"
+          alt="Indian Flag"
+          width="16"
+          height="16"
+          loading="lazy"
+          decoding="async"
+        />
+      </p>
+    </div>
+  </div>
 </footer>
+
+<style>
+  .footer-social-btn {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    border: 1px solid oklch(var(--bc) / 0.15);
+    background-color: oklch(var(--bc) / 0.04);
+    color: oklch(var(--bc) / 0.65);
+    transition: all 0.2s ease;
+  }
+
+  @media (min-width: 768px) {
+    .footer-social-btn {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .footer-social-btn:hover {
+    border-color: oklch(var(--bc) / 0.4);
+    background-color: oklch(var(--bc) / 0.1);
+    color: oklch(var(--bc));
+    transform: translateY(-1px);
+  }
+</style>

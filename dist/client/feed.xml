@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Rohit Patwa | Blog</title>
+    <link>https://motherfuckinggenius.dev/blogs/</link>
+    <description>Thoughts, tutorials, and insights on engineering, systems, Java, SEO, and programming by Rohit Patwa.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 12 Dec 2026 18:30:00 GMT</lastBuildDate>
+    <atom:link href="https://motherfuckinggenius.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Learn Things Using &quot;First Principle Thinking&quot;</title>
+      <link>https://motherfuckinggenius.dev/blog/learn-things-using-first-principle-thinking/</link>
+      <guid isPermaLink="true">https://motherfuckinggenius.dev/blog/learn-things-using-first-principle-thinking/</guid>
+      <pubDate>Sat, 12 Dec 2026 18:30:00 GMT</pubDate>
+      <author>therohitpatwa@gmail.com (Rohit Patwa)</author>
+      <description>How you should see and learn things using first principle thinking.</description>
+      <category>First Principles Thinking</category>
+      <category>How to Learn</category>
+      <category>Thinking</category>
+      <category>Personal</category>
+    </item>
+    <item>
+      <title>SSL Certificate: The Character Certificate of Your Web Request</title>
+      <link>https://motherfuckinggenius.dev/blog/what-is-ssl-certificate/</link>
+      <guid isPermaLink="true">https://motherfuckinggenius.dev/blog/what-is-ssl-certificate/</guid>
+      <pubDate>Fri, 02 Oct 2026 18:30:00 GMT</pubDate>
+      <author>therohitpatwa@gmail.com (Rohit Patwa)</author>
+      <description>What is SSL certificate and why there is need of this.</description>
+      <category>SSL Certificate</category>
+      <category>Web Security</category>
+      <category>Encryption/Decryption</category>
+      <category>Tech</category>
+    </item>
+    <item>
+      <title>Environment of Tier-69 College is Hell.</title>
+      <link>https://motherfuckinggenius.dev/blog/reality-of-tier3-college/</link>
+      <guid isPermaLink="true">https://motherfuckinggenius.dev/blog/reality-of-tier3-college/</guid>
+      <pubDate>Mon, 06 Jul 2026 18:30:00 GMT</pubDate>
+      <author>therohitpatwa@gmail.com (Rohit Patwa)</author>
+      <description>The reality of tier-3 colleges and my personal experience, and how i spend my 4 years of college life and what i have learned from it.</description>
+      <category>Tier-3 College</category>
+      <category>My 4 year in College</category>
+      <category>Reality Check</category>
+      <category>Personal</category>
+    </item>
+    <item>
+      <title>How the Fu*k Internet Really Works?</title>
+      <link>https://motherfuckinggenius.dev/blog/how-internet-works/</link>
+      <guid isPermaLink="true">https://motherfuckinggenius.dev/blog/how-internet-works/</guid>
+      <pubDate>Tue, 24 Mar 2026 18:30:00 GMT</pubDate>
+      <author>therohitpatwa@gmail.com (Rohit Patwa)</author>
+      <description>This blog explains what is really internet and how the internet works?</description>
+      <category>Internet</category>
+      <category>OSI</category>
+      <category>TCP/IP</category>
+      <category>What happen when you hit www.google.com ?</category>
+      <category>Tech</category>
+    </item>
+    <item>
+      <title>Publish Your Own Java Maven Package.</title>
+      <link>https://motherfuckinggenius.dev/blog/publish-maven-package/</link>
+      <guid isPermaLink="true">https://motherfuckinggenius.dev/blog/publish-maven-package/</guid>
+      <pubDate>Mon, 12 Jan 2026 18:30:00 GMT</pubDate>
+      <author>therohitpatwa@gmail.com (Rohit Patwa)</author>
+      <description>A complete step-by-step guide to building, publishing, and using a Java utility library.</description>
+      <category>Maven Package</category>
+      <category>GitHub Packages</category>
+      <category>Java</category>
+      <category>Tech</category>
+    </item>
+    <item>
+      <title>What &amp; How Your Dumb Computer Understands?</title>
+      <link>https://motherfuckinggenius.dev/blog/what-computer-understand/</link>
+      <guid isPermaLink="true">https://motherfuckinggenius.dev/blog/what-computer-understand/</guid>
+      <pubDate>Wed, 07 Jan 2026 18:30:00 GMT</pubDate>
+      <author>therohitpatwa@gmail.com (Rohit Patwa)</author>
+      <description>In this blog, i am going to explain what computer actually understands and how it works behind the scenes.</description>
+      <category>Computer</category>
+      <category>Binary</category>
+      <category>Tech</category>
+    </item>
+    <item>
+      <title>My Favourites</title>
+      <link>https://motherfuckinggenius.dev/blog/my-favourites/</link>
+      <guid isPermaLink="true">https://motherfuckinggenius.dev/blog/my-favourites/</guid>
+      <pubDate>Tue, 25 Nov 2025 18:30:00 GMT</pubDate>
+      <author>therohitpatwa@gmail.com (Rohit Patwa)</author>
+      <description>Shows, Songs, Movies and Books that have inspired and entertained me.</description>
+      <category>Movies</category>
+      <category>Webseries</category>
+      <category>Anime</category>
+      <category>Rap Songs</category>
+      <category>Books</category>
+      <category>Personal</category>
+    </item>
+  </channel>
+</rss>

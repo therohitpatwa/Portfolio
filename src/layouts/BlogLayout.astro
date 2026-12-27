@@ -1,8 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
-import "@fontsource-variable/dm-sans";
 import NavBar from "../components/NavBar.astro";
 import BackButton from "../components/BackButton.astro";
+import ThemeHead from "../components/ThemeHead.astro";
 
 const { frontmatter } = Astro.props;
 ---
@@ -22,6 +22,12 @@ const { frontmatter } = Astro.props;
     {frontmatter.description && <meta name="twitter:description" content={frontmatter.description} />}
     <meta name="twitter:image" content={new URL(frontmatter.thumbnail || "/blogthumbnail/dumbtodev/dumb2dev.webp", Astro.site).href} />
     <link rel="canonical" href={Astro.url} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Rohit Patwa | Blog RSS Feed"
+      href={new URL("/feed.xml", Astro.site).href}
+    />
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -32,67 +38,10 @@ const { frontmatter } = Astro.props;
       "author": {
         "@type": "Person",
         "name": "Rohit Patwa",
-        "url": "https://therohitpatwa.me"
+        "url": "https://motherfuckinggenius.dev"
       }
     })} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <script is:inline>
-      (function () {
-        var theme = localStorage.getItem("theme") || "black";
-        var bgColor = theme === "lofi" ? "#FFFFFF" : "#000000";
-        document.documentElement.setAttribute("data-theme", theme);
-        document.documentElement.style.cssText =
-          "background-color: " + bgColor + " !important;";
-        // Write body style immediately to prevent flicker
-        document.write(
-          '<style id="theme-init">html,body{background-color:' +
-            bgColor +
-            " !important;transition:none !important;}</style>",
-        );
-        if (!localStorage.getItem("theme"))
-          localStorage.setItem("theme", "black");
-      })();
-    </script>
-    <style>
-      /* Critical CSS - theme colors must match localStorage theme */
-      html[data-theme="lofi"],
-      html[data-theme="lofi"] body {
-        background-color: #ffffff !important;
-      }
-      html[data-theme="black"],
-      html[data-theme="black"] body {
-        background-color: #000000 !important;
-      }
-      /* Enable transitions only after initial load */
-      html.transitions-enabled,
-      html.transitions-enabled body {
-        transition: background-color 0.3s ease !important;
-      }
-    </style>
-    <script>
-      import { themeChange } from "theme-change";
-      themeChange();
-    </script>
-    <script is:inline>
-      document.addEventListener("DOMContentLoaded", () => {
-        const toggle = document.querySelector("input[data-toggle-theme]");
-        if (toggle) {
-          toggle.checked =
-            document.documentElement.getAttribute("data-theme") === "lofi";
-          toggle.addEventListener("change", () => {
-            const sound = new Audio("/sound.wav");
-            sound.volume = 0.5;
-            sound.play().catch(() => {});
-            const theme = document.documentElement.getAttribute("data-theme");
-            if (theme) localStorage.setItem("theme", theme);
-          });
-        }
-      });
-    </script>
-    <script
-      defer
-      src="https://cloud.umami.is/script.js"
-      data-website-id="56fd739e-4a15-4f34-bd0f-77341872c698"></script>
+    <ThemeHead />
   </head>
   <body
     class="min-h-screen bg-base-100 flex flex-col relative w-full overflow-x-hidden"
@@ -374,51 +323,5 @@ const { frontmatter } = Astro.props;
     --code-copy-btn-bg: oklch(var(--b1));
     --code-copy-btn-border: oklch(var(--bc) / 0.2);
     --code-copy-btn-hover-bg: oklch(var(--b2));
-  }
-
-  @media only screen and (max-width: 480px) {
-    * {
-      font-size: 12px;
-    }
-  }
-
-  /* Sleek vertical frame — left & right edges, desktop only */
-  @media (min-width: 816px) {
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      z-index: 50;
-      pointer-events: none;
-      background: linear-gradient(
-        to bottom,
-        transparent,
-        rgba(255, 255, 255, 0.3) 10%,
-        rgba(255, 255, 255, 0.3) 90%,
-        transparent
-      );
-    }
-
-    body::before {
-      left: max(1rem, calc(50% - 25.5rem));
-    }
-
-    body::after {
-      right: max(1rem, calc(50% - 25.5rem));
-    }
-
-    [data-theme="lofi"] body::before,
-    [data-theme="lofi"] body::after {
-      background: linear-gradient(
-        to bottom,
-        transparent,
-        rgba(0, 0, 0, 0.5) 10%,
-        rgba(0, 0, 0, 0.5) 90%,
-        transparent
-      );
-    }
   }
 </style>

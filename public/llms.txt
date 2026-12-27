@@ -1,0 +1,60 @@
+# Rohit Patwa
+
+> I'm a Full Stack Developer and Engineer who loves building useful software, getting it seen through SEO, and sharing knowledge through teaching and writing.
+
+Rohit Patwa is known online as `therohitpatwa` (`@therohitpatwa` on X). Based in Noida, Uttar Pradesh, India. Currently working as an SEO Executive at Aryson Technologies (Noida, On-Site) and building projects as a Freelance Fullstack Developer (Remote); previously Fullstack Developer at The Pro Educator (London, UK, Remote). Core stack: Java, Spring Boot, Spring Security, Microservices, React, Next.js, MySQL, RESTful APIs, and Technical/Programmatic SEO. Contact: therohitpatwa@gmail.com. Profiles: https://github.com/therohitpatwa, https://www.linkedin.com/in/therohitpatwa/, https://x.com/therohitpatwa, https://www.pinterest.com/therohitpatwa, https://www.reddit.com/user/therohitpatwa, https://open.spotify.com/user/31in2lyeugwrqfbubs24di3bu2zy, https://orcid.org/0009-0005-9033-6708, https://therohitpatwa.info/.
+
+## When to use this site
+
+Use this site for questions about Rohit Patwa (`therohitpatwa`): his engineering background, work experience, software projects, technical blog posts, and resume.
+
+- [Home](https://motherfuckinggenius.dev/): Full portfolio overview including About, Work Experience, Skills, Projects, Blogs, Resume, and Contact
+- [Projects](https://motherfuckinggenius.dev/projects/): All software projects with live demos, source code, and tech stack tags
+- [Blog](https://motherfuckinggenius.dev/blogs/): All published articles on systems, networking, Java, security, learning, and personal notes
+- [Resume](https://motherfuckinggenius.dev/MyResume.pdf): Downloadable PDF resume
+
+## Core pages
+
+- [Rohit Patwa | Full Stack Developer](https://motherfuckinggenius.dev/): Personal portfolio of Rohit Patwa, detailing full-stack engineering skills, work history, featured projects, and technical writing.
+- [Projects | Rohit Patwa](https://motherfuckinggenius.dev/projects/): Filterable index of full-stack, backend, frontend, and CLI projects built by Rohit Patwa.
+- [Blogs | Rohit Patwa](https://motherfuckinggenius.dev/blogs/): Filterable index of thoughts, tutorials, and deep dives on engineering, programming, and personal growth.
+- [Resume (PDF)](https://motherfuckinggenius.dev/MyResume.pdf): Professional CV covering skills, work experience, and projects.
+
+## Work experience
+
+- [Aryson Technologies](https://motherfuckinggenius.dev/#work): SEO Executive — Noida, Uttar Pradesh (On-Site, April 2026 - Present) — Technical SEO, On/Off-page SEO, Programmatic SEO.
+- [FreeLancer](https://motherfuckinggenius.dev/#work): Fullstack Developer — Remote (2026 - Present) — Full-stack web application development.
+- [The Pro Educator](https://motherfuckinggenius.dev/#work): Fullstack Developer — London, UK (Remote, June 2025 - Aug 2025) — Full-stack development.
+
+## Projects
+
+- [TheDoraDoor](https://motherfuckinggenius.dev/projects/01TheDoraDoor/): Secure file-sharing web app using 6-digit codes built with Java (Plain HTTP Library) and Next.js.
+- [Pixel Nova](https://motherfuckinggenius.dev/projects/02PixelNova/): Desktop image processing application built with Java, JavaFX, and asynchronous programming for applying image filters.
+- [Multithreaded WebServer](https://motherfuckinggenius.dev/projects/04Webserver/): Multithreaded Java client-server HTTP model handling concurrent requests using sockets and thread pools.
+- [Numsy](https://motherfuckinggenius.dev/projects/05Numsy/): Lightweight Java utility library for number manipulation, formatting, and checks published via Maven / GitHub Packages.
+- [Valentine](https://motherfuckinggenius.dev/projects/06Valentine/): Interactive web app with draggable cards, photos, and messages built with HTML, CSS, and JavaScript.
+
+## Blog
+
+- [Learn Things Using "First Principle Thinking"](https://motherfuckinggenius.dev/blog/learn-things-using-first-principle-thinking/): How to approach and learn complex topics using first-principles thinking.
+- [SSL Certificate: The Character Certificate of Your Web Request](https://motherfuckinggenius.dev/blog/what-is-ssl-certificate/): What an SSL certificate is, how encryption/decryption works, and why web requests need it.
+- [Environment of Tier-69 College is Hell.](https://motherfuckinggenius.dev/blog/reality-of-tier3-college/): Personal experience and lessons learned spending 4 years at a tier-3 engineering college.
+- [How the Fu*k Internet Really Works?](https://motherfuckinggenius.dev/blog/how-internet-works/): Deep dive into how the internet works, covering OSI, TCP/IP, and what happens when you visit a website.
+- [Publish Your Own Java Maven Package.](https://motherfuckinggenius.dev/blog/publish-maven-package/): Complete step-by-step guide to building, publishing, and using a Java utility library on GitHub Packages.
+- [What & How Your Dumb Computer Understands?](https://motherfuckinggenius.dev/blog/what-computer-understand/): Fundamentals of how computers work under the hood, from electrical current and binary to hardware components.
+
+## Machine-readable
+
+- [Sitemap Index](https://motherfuckinggenius.dev/sitemap-index.xml): Master XML sitemap index for all site sections
+- [Blog Sitemap](https://motherfuckinggenius.dev/sitemap-blog.xml): XML sitemap of blog pages
+- [Projects Sitemap](https://motherfuckinggenius.dev/sitemap-projects.xml): XML sitemap of project pages
+- [Work Sitemap](https://motherfuckinggenius.dev/sitemap-works.xml): XML sitemap of work experience entries
+- [Blog RSS Feed](https://motherfuckinggenius.dev/feed.xml): RSS 2.0 feed of public blog posts
+- [Robots & AI Content Signals](https://motherfuckinggenius.dev/robots.txt): Crawler rules, EU Directive 2019/790 reservation, and Content-Signal policy
+- [AI Usage Policy](https://motherfuckinggenius.dev/ai.txt): What AI systems may and may not do with this content
+
+## Optional
+
+- [My Favourites](https://motherfuckinggenius.dev/blog/my-favourites/): Curated list of books, movies, web series, anime, and rap songs that inspired and entertained Rohit Patwa.
+
+<!-- Keep in sync with https://motherfuckinggenius.dev/robots.txt and https://motherfuckinggenius.dev/ai.txt -->

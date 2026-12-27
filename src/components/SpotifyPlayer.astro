@@ -486,7 +486,7 @@
     albumArt: "/music/CoverArt.png",
   };
 
-  function initFallbackPlayer(_data?: SpotifyTrack) {
+  function initFallbackPlayer() {
     // Guard: don't double-init (prevents stacked audio elements & duplicate listeners)
     if (fallbackAudio) return;
 
@@ -665,7 +665,7 @@
         updateUI({ ...cached, isPlaying: false, progressMs: 0 });
       }
       // Always init fallback player regardless of cache — uses hardcoded FALLBACK_TRACK
-      initFallbackPlayer(cached ?? undefined);
+      initFallbackPlayer();
     }
 
     // Setup play button click handlers (both front and back)
@@ -725,7 +725,7 @@
         // API just failed – activate fallback with hardcoded track
         const cached = loadTrackFromStorage();
         if (cached) updateUI({ ...cached, isPlaying: false, progressMs: 0 });
-        initFallbackPlayer(cached ?? undefined);
+        initFallbackPlayer();
       }
     }
   }, 30000);

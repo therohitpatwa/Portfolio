@@ -20,7 +20,9 @@ dirs.forEach((dir) => {
   const dirPath = path.resolve(dir);
   if (!fs.existsSync(dirPath)) return;
 
-  const files = fs.readdirSync(dirPath).filter((f) => f.endsWith('.xml'));
+  const files = fs
+    .readdirSync(dirPath)
+    .filter((f) => f.startsWith('sitemap') && f.endsWith('.xml'));
   const renamedMap = new Map();
 
   // Strip the "-0" suffix from single-chunk sitemaps (e.g. sitemap-blog-0.xml -> sitemap-blog.xml)
@@ -41,7 +43,9 @@ dirs.forEach((dir) => {
   });
 
   // Update sitemap-index.xml references and format all XML files
-  const updatedFiles = fs.readdirSync(dirPath).filter((f) => f.endsWith('.xml'));
+  const updatedFiles = fs
+    .readdirSync(dirPath)
+    .filter((f) => f.startsWith('sitemap') && f.endsWith('.xml'));
   updatedFiles.forEach((file) => {
     const filePath = path.join(dirPath, file);
     let content = fs.readFileSync(filePath, 'utf-8');

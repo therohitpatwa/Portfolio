@@ -1,0 +1,98 @@
+body {
+  font-family: "DM Sans Variable", sans-serif;
+}
+
+[data-theme="black"] body {
+  background: #000000;
+}
+
+@media only screen and (max-width: 480px) {
+  * {
+    font-size: 12px;
+  }
+}
+
+/* Sleek vertical frame — left & right edges of content, desktop only */
+@media (min-width: 816px) {
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    z-index: 50;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(255, 255, 255, 0.3) 10%,
+      rgba(255, 255, 255, 0.3) 90%,
+      transparent
+    );
+  }
+
+  body::before {
+    left: max(1rem, calc(50% - 25.5rem));
+  }
+
+  body::after {
+    right: max(1rem, calc(50% - 25.5rem));
+  }
+
+  [data-theme="lofi"] body::before,
+  [data-theme="lofi"] body::after {
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 0, 0, 0.5) 10%,
+      rgba(0, 0, 0, 0.5) 90%,
+      transparent
+    );
+  }
+}
+
+/* Filter buttons & quote card (shared by /blogs and /projects) */
+.filter-btn {
+  background-color: transparent;
+  color: #9ca3af;
+}
+
+.filter-btn:hover {
+  color: #ffffff;
+}
+
+.filter-btn.active {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+[data-theme="lofi"] .filter-btn {
+  color: #4b5563;
+  border-color: #9ca3af;
+}
+
+[data-theme="lofi"] .filter-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #000000;
+}
+
+[data-theme="lofi"] .filter-btn.active {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+[data-theme="lofi"] .quote-card {
+  background-color: rgba(0, 0, 0, 0.02);
+  border-color: #e5e7eb;
+}
+
+[data-theme="lofi"] .quote-card p {
+  color: #374151;
+}
+
+[data-theme="lofi"] .quote-mark {
+  color: #d1d5db;
+}

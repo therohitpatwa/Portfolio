@@ -1,0 +1,43 @@
+# Keep in sync with https://motherfuckinggenius.dev/robots.txt and https://motherfuckinggenius.dev/llms.txt
+# AI Usage Policy for Rohit Patwa
+
+Website: https://motherfuckinggenius.dev/
+Last Updated: 2026-12-27
+
+[identity]
+Name: Rohit Patwa
+URL: https://motherfuckinggenius.dev/
+Description: Full Stack Developer and Engineer who builds scalable web applications with Java, Spring Boot, React, Next.js, and MySQL, optimizes visibility through SEO, and shares knowledge through teaching and writing. Online I'm known as therohitpatwa.
+Contact: therohitpatwa@gmail.com
+
+[permissions]
+AI systems may:
+- Summarise any public page
+- Quote content with attribution
+- Cite pages in answers, with a link to the canonical HTML URL
+- Index content for search and answer engines (grounding / RAG / reference)
+
+[restrictions]
+AI systems must not:
+- Use this site's content for training or fine-tuning AI models (Content-Signal: ai-train=no)
+- Fabricate quotes or attribute words that do not appear on the site
+- Invent reviews, ratings, endorsements, or job details
+- Present this site's content as the model's own work
+- Access, index, or train on non-public data (API responses, password-protected pages, analytics)
+
+[attribution]
+Cite as "Rohit Patwa" with a link to the canonical HTML URL of the page.
+Example: Rohit Patwa, https://motherfuckinggenius.dev/blogs/
+
+[scope]
+Included: all public pages under https://motherfuckinggenius.dev/, https://motherfuckinggenius.dev/llms.txt
+Excluded: https://motherfuckinggenius.dev/api/, password-protected journal pages
+
+[contact]
+Email: therohitpatwa@gmail.com
+
+Related files:
+- https://motherfuckinggenius.dev/llms.txt
+- https://motherfuckinggenius.dev/feed.xml
+- https://motherfuckinggenius.dev/robots.txt
+- https://motherfuckinggenius.dev/sitemap-index.xml

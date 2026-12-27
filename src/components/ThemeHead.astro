@@ -1,0 +1,64 @@
+---
+import "@fontsource-variable/dm-sans";
+import "../styles/global.css";
+---
+
+<script is:inline>
+  (function () {
+    var theme = localStorage.getItem("theme") || "black";
+    var bgColor = theme === "lofi" ? "#FFFFFF" : "#000000";
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.cssText =
+      "background-color: " + bgColor + " !important;";
+    // Write body style immediately to prevent flicker
+    document.write(
+      '<style id="theme-init">html,body{background-color:' +
+        bgColor +
+        " !important;transition:none !important;}</style>",
+    );
+    if (!localStorage.getItem("theme"))
+      localStorage.setItem("theme", "black");
+  })();
+</script>
+<style is:inline>
+  /* Critical CSS - theme colors must match localStorage theme */
+  html[data-theme="lofi"],
+  html[data-theme="lofi"] body {
+    background-color: #ffffff !important;
+  }
+  html[data-theme="black"],
+  html[data-theme="black"] body {
+    background-color: #000000 !important;
+  }
+  /* Enable transitions only after initial load */
+  html.transitions-enabled,
+  html.transitions-enabled body {
+    transition: background-color 0.3s ease !important;
+  }
+</style>
+<script>
+  import { themeChange } from "theme-change";
+  themeChange();
+</script>
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggle = document.querySelector("input[data-toggle-theme]");
+    if (toggle) {
+      toggle.checked =
+        document.documentElement.getAttribute("data-theme") === "lofi";
+      toggle.addEventListener("change", () => {
+        const sound = new Audio("/sound.wav");
+        sound.volume = 0.5;
+        sound.play().catch(() => {});
+        const theme = document.documentElement.getAttribute("data-theme");
+        if (theme) localStorage.setItem("theme", theme);
+      });
+    }
+  });
+</script>
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/favicon.png" />
+<script
+  defer
+  src="https://cloud.umami.is/script.js"
+  data-website-id="56fd739e-4a15-4f34-bd0f-77341872c698"></script>

@@ -9,7 +9,7 @@ import vercel from "@astrojs/vercel";
 
 // https://astro.build/configs
 export default defineConfig({
-  site: "https://therohitpatwa.me",
+  site: "https://motherfuckinggenius.dev",
   integrations: [tailwind(), icon(), expressiveCode({
     styleOverrides: {
       frames: {
@@ -25,7 +25,6 @@ export default defineConfig({
       blog: (item) => (item.url.includes('/blog/') || item.url.includes('/blogs')) ? item : undefined,
       projects: (item) => (item.url.includes('/projects/') || item.url.includes('/projects')) ? item : undefined,
       works: (item) => item.url.includes('/works/') ? item : undefined,
-      contact: (item) => item.url.includes('/contact/') ? item : undefined,
       about: (item) => item.url.includes('/about/') ? item : undefined,
     }
   })],

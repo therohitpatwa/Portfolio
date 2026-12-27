@@ -1,11 +1,11 @@
 ---
 export const prerender = true;
 
-import "@fontsource-variable/dm-sans";
 import ParticleBackground from "../components/ParticleBackground.astro";
 import BlogCard from "../components/BlogCard.astro";
 import Footer from "../components/Footer.astro";
 import NavBar from "../components/NavBar.astro";
+import ThemeHead from "../components/ThemeHead.astro";
 import { Icon } from "astro-icon/components";
 
 const blogs = Object.values(
@@ -36,60 +36,7 @@ const sortedTags = FILTER_TAGS.filter((tag) => tagCounts[tag] > 0).map(
 
 <html lang="en" class="theme-loaded">
     <head>
-        <script is:inline>
-            (function () {
-                var theme = localStorage.getItem("theme") || "black";
-                var bgColor = theme === "lofi" ? "#FFFFFF" : "#000000";
-                document.documentElement.setAttribute("data-theme", theme);
-                document.documentElement.style.cssText =
-                    "background-color: " + bgColor + " !important;";
-                document.write(
-                    '<style id="theme-init">html,body{background-color:' +
-                        bgColor +
-                        " !important;transition:none !important;}</style>",
-                );
-                if (!localStorage.getItem("theme"))
-                    localStorage.setItem("theme", "black");
-            })();
-        </script>
-        <style>
-            html[data-theme="lofi"],
-            html[data-theme="lofi"] body {
-                background-color: #ffffff !important;
-            }
-            html[data-theme="black"],
-            html[data-theme="black"] body {
-                background-color: #000000 !important;
-            }
-            html.transitions-enabled,
-            html.transitions-enabled body {
-                transition: background-color 0.3s ease !important;
-            }
-        </style>
-        <script>
-            import { themeChange } from "theme-change";
-            themeChange();
-        </script>
-        <script is:inline>
-            document.addEventListener("DOMContentLoaded", () => {
-                const toggle = document.querySelector(
-                    "input[data-toggle-theme]",
-                );
-                if (toggle) {
-                    toggle.checked =
-                        document.documentElement.getAttribute("data-theme") ===
-                        "lofi";
-                    toggle.addEventListener("change", () => {
-                        const sound = new Audio("/sound.wav");
-                        sound.volume = 0.5;
-                        sound.play().catch(() => {});
-                        const theme =
-                            document.documentElement.getAttribute("data-theme");
-                        if (theme) localStorage.setItem("theme", theme);
-                    });
-                }
-            });
-        </script>
+        <ThemeHead />
 
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -114,18 +61,18 @@ const sortedTags = FILTER_TAGS.filter((tag) => tagCounts[tag] > 0).map(
         />
         <meta name="twitter:image" content={new URL("/blogthumbnail/dumbtodev/dumb2dev.webp", Astro.site).href} />
         <link rel="canonical" href={Astro.url} />
-        <link rel="icon" type="image/png" href="/favicon.png" />
-        <link rel="apple-touch-icon" href="/favicon.png" />
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="Rohit Patwa | Blog RSS Feed"
+            href={new URL("/feed.xml", Astro.site).href}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&display=swap"
             rel="stylesheet"
         />
-        <script
-            defer
-            src="https://cloud.umami.is/script.js"
-            data-website-id="56fd739e-4a15-4f34-bd0f-77341872c698"></script>
     </head>
     <body class="flex flex-col min-h-screen relative">
         <ParticleBackground />
@@ -179,7 +126,7 @@ const sortedTags = FILTER_TAGS.filter((tag) => tagCounts[tag] > 0).map(
                 {
                     blogs.map((item, index) => (
                         <div
-                            class={`blog-filter-item ${index >= 6 ? "hidden-item hidden" : ""}`}
+                            class={`blog-filter-item ${index >= 6 ? "hidden" : ""}`}
                             data-tags={JSON.stringify(
                                 item.frontmatter.tags || [],
                             )}
@@ -247,102 +194,6 @@ const sortedTags = FILTER_TAGS.filter((tag) => tagCounts[tag] > 0).map(
         <Footer />
     </div>
 </html>
-
-<style is:global>
-    body {
-        font-family: "DM Sans Variable", sans-serif;
-    }
-
-    [data-theme="black"] body {
-        background: #000000;
-    }
-
-    @media only screen and (max-width: 480px) {
-        * {
-            font-size: 12px;
-        }
-    }
-
-    /* Sleek vertical frame — left & right edges of content, desktop only */
-    @media (min-width: 816px) {
-        body::before,
-        body::after {
-            content: "";
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            width: 1px;
-            z-index: 50;
-            pointer-events: none;
-            background: linear-gradient(
-                to bottom,
-                transparent,
-                rgba(255, 255, 255, 0.3) 10%,
-                rgba(255, 255, 255, 0.3) 90%,
-                transparent
-            );
-        }
-
-        body::before {
-            left: max(1rem, calc(50% - 25.5rem));
-        }
-
-        body::after {
-            right: max(1rem, calc(50% - 25.5rem));
-        }
-
-        [data-theme="lofi"] body::before,
-        [data-theme="lofi"] body::after {
-            background: linear-gradient(
-                to bottom,
-                transparent,
-                rgba(0, 0, 0, 0.5) 10%,
-                rgba(0, 0, 0, 0.5) 90%,
-                transparent
-            );
-        }
-    }
-
-    .filter-btn {
-        background-color: transparent;
-        color: #9ca3af;
-    }
-
-    .filter-btn:hover {
-        color: #ffffff;
-    }
-
-    .filter-btn.active {
-        background-color: rgba(255, 255, 255, 0.1);
-        border-color: #ffffff;
-        color: #ffffff;
-    }
-
-    /* Light Mode Styles */
-    [data-theme="lofi"] .filter-btn {
-        color: #4b5563;
-        border-color: #9ca3af;
-    }
-    [data-theme="lofi"] .filter-btn:hover {
-        background-color: rgba(0, 0, 0, 0.05);
-        color: #000000;
-    }
-    [data-theme="lofi"] .filter-btn.active {
-        background-color: #000000;
-        color: #ffffff;
-        border-color: #000000;
-    }
-    [data-theme="lofi"] .quote-card {
-        background-color: rgba(0, 0, 0, 0.02);
-        border-color: #e5e7eb;
-    }
-    [data-theme="lofi"] .quote-card p {
-        color: #374151;
-    }
-    [data-theme="lofi"] .quote-mark {
-        color: #d1d5db;
-    }
-</style>
 
 <script is:inline>
     (function () {
